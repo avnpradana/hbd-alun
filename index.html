@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HBD — happy 19th birthday ♡</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Caveat, Dancing Script, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            paper: '#F4EFE6',
+            espresso: '#3E332B',
+            taupe: '#A89F91',
+            blush: '#D4A392',
+            ivory: '#FFFDFB',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            script: ['"Dancing Script"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 14px 40px -16px rgba(62, 51, 43, 0.12)',
+            polaroid: '0 18px 36px -14px rgba(62, 51, 43, 0.18)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Tekstur kertas warm ivory halus */
+    body {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(rgba(62, 51, 43, 0.032) 1px, transparent 0),
+        radial-gradient(rgba(212, 163, 146, 0.045) 1px, transparent 0);
+      background-size: 28px 28px, 42px 42px;
+      background-position: 0 0, 14px 14px;
+      color: #3E332B;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Efek bayangan daun/botani lembut di sudut layar */
+    .botanical-shadow {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.065;
+      filter: blur(2.2px);
+    }
+
+    /* Washi tape transparan estetik */
+    .washi-tape {
+      position: absolute;
+      width: 96px;
+      height: 24px;
+      background: linear-gradient(
+        135deg,
+        rgba(212, 163, 146, 0.42),
+        rgba(168, 159, 145, 0.28)
+      );
+      backdrop-filter: blur(3px);
+      border-left: 2px dotted rgba(255, 253, 251, 0.8);
+      border-right: 2px dotted rgba(255, 253, 251, 0.8);
+      box-shadow: 0 3px 8px rgba(62, 51, 43, 0.07);
+      z-index: 25;
+    }
+
+    /* Efek deckle-edge (pinggiran sobekan kertas halus) pada bingkai polaroid */
+    .deckle-frame {
+      background: #FFFDFB;
+      box-shadow:
+        0 18px 36px -14px rgba(62, 51, 43, 0.18),
+        inset 0 0 0 1px rgba(168, 159, 145, 0.22);
+      border-radius: 3px;
+    }
+
+    /* Animasi hati melayang halus */
+    @keyframes floatUpSoft {
+      0% {
+        transform: translateY(0) scale(0.75) rotate(0deg);
+        opacity: 0.95;
+      }
+      50% {
+        transform: translateY(-38vh) scale(1.18) rotate(12deg);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-86vh) scale(0.9) rotate(-10deg);
+        opacity: 0;
+      }
+    }
+    .floating-heart {
+      position: fixed;
+      bottom: 24px;
+      pointer-events: none;
+      z-index: 50;
+      animation: floatUpSoft 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Animasi indikator musik aktif */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+    .playing-dot {
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    /* Animasi reveal/fade-in saat scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s ease-out, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animasi kartu catatan baru */
+    @keyframes noteIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .note-enter {
+      animation: noteIn 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush/30 selection:text-espresso">
+
+  <!-- Bayangan Botani / Daun Lembut -->
+  <svg class="botanical-shadow -top-12 -right-12 w-72 h-72 text-espresso" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+    <path d="M110 8 C155 24, 188 70, 168 122 C145 148, 108 165, 86 194 C60 155, 22 132, 18 82 C28 38, 65 18, 110 8 Z" />
+  </svg>
+  <svg class="botanical-shadow bottom-10 -left-16 w-64 h-64 text-espresso rotate-45" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+    <path d="M100 12 C152 28, 178 96, 132 158 C100 186, 62 178, 42 138 C18 86, 46 28, 100 12 Z" />
+  </svg>
+
+  <!-- Container Utama Mobile-First -->
+  <div class="relative z-10 max-w-md mx-auto min-h-screen flex flex-col px-5 pb-20">
+
+    <!-- 1. Header Clean dengan Tombol Musik -->
+    <header class="sticky top-0 z-30 -mx-5 px-5 py-4 bg-cream/80 backdrop-blur-md flex items-center justify-between">
+      <span class="text-[11px] font-medium tracking-[0.26em] text-taupe uppercase">
+        19th chapter
+      </span>
+
+      <button
+        id="musicBtn"
+        type="button"
+        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory/90 border border-taupe/25 shadow-sm text-[11px] font-medium text-espresso hover:bg-white transition active:scale-95"
+        aria-label="Putar atau jeda musik lembut"
+      >
+        <span id="musicDot" class="w-1.5 h-1.5 rounded-full bg-taupe/50"></span>
+        <span id="musicText">Play Music</span>
+        <span class="text-blush">♫</span>
+      </button>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="text-center pt-10 pb-8 reveal visible">
+      <div class="inline-flex items-center gap-3 text-taupe text-xs tracking-[0.28em] font-medium mb-3">
+        <span class="h-[1px] w-7 bg-blush/60"></span>
+        <span>2022 — ∞</span>
+        <span class="h-[1px] w-7 bg-blush/60"></span>
+      </div>
+
+      <h1 class="font-serif text-7xl sm:text-8xl font-semibold tracking-[0.08em] text-espresso leading-none">
+        HBD
+      </h1>
+
+      <p class="font-script text-3xl sm:text-4xl text-blush mt-2">
+        happy 19th birthday ♡
+      </p>
+    </section>
+
+    <!-- 3. Bagian Foto: 2 Bingkai Polaroid / Scrapbook Bertumpuk Artistik -->
+    <section class="relative flex flex-col items-center my-3 pb-10 reveal">
+
+      <!-- Polaroid 1 (Kiri Atas) -->
+      <div class="relative w-[84%] max-w-[295px] self-start ml-1 -rotate-3 hover:rotate-0 hover:z-20 transition-all duration-500 z-10">
+        <!-- Washi Tape -->
+        <div class="washi-tape -top-3 left-1/2 -translate-x-1/2 -rotate-2"></div>
+
+        <div class="deckle-frame p-3 pb-12 relative">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#F3ECE1] via-[#FAF6F0] to-[#E9DFD2] rounded-[2px]">
+            <!-- Placeholder Estetik -->
+            <div id="placeholder1" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+              <svg class="w-9 h-9 text-blush/80 mb-2" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+              <span class="text-[11px] font-medium text-taupe">foto pertama kita</span>
+            </div>
+
+            <!-- Foto Unggahan -->
+            <img id="img1" src="" alt="Foto pertama" class="hidden w-full h-full object-cover" />
+
+            <!-- Tombol Ganti Foto -->
+            <label
+              for="file1"
+              class="cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-ivory/90 backdrop-blur-sm border border-taupe/25 text-[10px] font-medium text-espresso shadow-sm hover:bg-white transition flex items-center gap-1"
+            >
+              <span>Ganti Foto</span>
+            </label>
+            <input id="file1" type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'img1', 'placeholder1')" />
+          </div>
+
+          <p class="font-hand text-2xl text-espresso/85 text-center absolute bottom-2.5 left-0 right-0">
+            sejak 2022 ✨
+          </p>
+        </div>
+      </div>
+
+      <!-- Polaroid 2 (Kanan Bawah, menumpuk lembut) -->
+      <div class="relative w-[84%] max-w-[295px] self-end mr-1 -mt-8 rotate-3 hover:rotate-0 hover:z-20 transition-all duration-500 z-10">
+        <!-- Washi Tape -->
+        <div class="washi-tape -top-3 left-1/2 -translate-x-1/2 rotate-3"></div>
+
+        <div class="deckle-frame p-3 pb-12 relative">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#F2E5DF] via-[#FAF4F1] to-[#E6D6CE] rounded-[2px]">
+            <!-- Placeholder Estetik -->
+            <div id="placeholder2" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+              <svg class="w-9 h-9 text-blush/85 mb-2" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+              </svg>
+              <span class="text-[11px] font-medium text-taupe">foto kedua kita</span>
+            </div>
+
+            <!-- Foto Unggahan -->
+            <img id="img2" src="" alt="Foto kedua" class="hidden w-full h-full object-cover" />
+
+            <!-- Tombol Ganti Foto -->
+            <label
+              for="file2"
+              class="cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-ivory/90 backdrop-blur-sm border border-taupe/25 text-[10px] font-medium text-espresso shadow-sm hover:bg-white transition flex items-center gap-1"
+            >
+              <span>Ganti Foto</span>
+            </label>
+            <input id="file2" type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'img2', 'placeholder2')" />
+          </div>
+
+          <p class="font-hand text-2xl text-espresso/85 text-center absolute bottom-2.5 left-0 right-0">
+            always with u 🤍
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. Bagian Doa & Ucapan (Kartu kertas lembut tanpa bingkai tebal, menyatu) -->
+    <section class="mb-10 reveal">
+      <div class="bg-paper/75 backdrop-blur-sm rounded-[28px] px-6 py-8 sm:px-7 shadow-soft text-espresso/95 leading-[1.85] text-[14px] space-y-5">
+        <div class="text-center text-blush text-xs tracking-[0.35em]">✦ ✦ ✦</div>
+
+        <p class="font-hand text-2xl text-espresso font-semibold tracking-wide">
+          haloo sayanggkoo cintakooo🤍
+        </p>
+
+        <p>
+          happy birthday yaa sayanggkuu! selamat tambah umur buat kamu yang udah 19 tahun sekaranggg. doa aku buat kamu nggak pernah putus, semoga selalu sehatt, dilindungin Allah Swt. teruss, rezekinya lancar, dan semua yang lagi kamu semogain bisa cepet kesampaiann. tetep jadi aluna yang baik, ceriaa, sama selalu mau belajar jadi lebih baik lagii yaa.
+        </p>
+
+        <p>
+          nggak kerasa banget tauu kita udah bareng dari 2022 sampe sekaranggg. dari yang awalnya nggak nyangka, eh ternyata udah ngelewatin banyak banget hal bareng, ngerayain bareng, berantem terus baikan lagii, saling belajar biar kita makin kuatt. beneran bersyukur banget deh punya kamu di hidup akuu.
+        </p>
+
+        <p>
+          aku bakal selalu bangga sama kamu dan semua proses yang lagi kamu jalaninn. kalo lagi capek, bingung, atau ada apa-apa tuh jangan dipendem sendiri yaa, pokoknya cerita aja ke aku. aku mau selalu jadi tempat paling nyaman buat kamu pulang, rumah yang nggak berbentuk rumah buat kamuu🏡🤍
+        </p>
+
+        <p>
+          ohh iyaa sayangg, mohon maaf bangett yaa buat kadonya nyusul dulu kayak yang udah aku bilang kemarenn🥹 nanti pasti aku kasih kok, sabar dikit yaa cintakuu🤍
+        </p>
+
+        <p>
+          i love u so muchh! rasa sayang aku ke kamu nggak pernah berkurang, malah nambah terus tiap hari, tiap jam, menit, sama detiknyaa. sekali lagii happy birthday sayanggkuu, hari ini wajib seneng dan bahagia teruss yaa!
+        </p>
+
+        <p class="font-serif italic text-xl font-semibold text-center text-espresso pt-2">
+          Aamiin ya Rabbal 'Alamin🤍
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Tombol Interaktif "Kirim Cinta 🤍" -->
+    <section class="flex justify-center mb-10 reveal">
+      <button
+        id="loveBtn"
+        type="button"
+        class="group px-6 py-3 rounded-full bg-ivory border border-taupe/25 shadow-soft text-sm font-medium text-espresso flex items-center gap-2.5 hover:border-blush/70 hover:bg-white transition active:scale-95"
+      >
+        <span>Kirim Cinta</span>
+        <span class="group-hover:scale-125 transition-transform">🤍</span>
+        <span id="loveCounter" class="ml-1 px-2.5 py-0.5 rounded-full bg-paper text-[11px] font-semibold text-espresso tabular-nums">
+          0
+        </span>
+      </button>
+    </section>
+
+    <!-- 6. Wish Box Sederhana (Tersimpan Otomatis di localStorage) -->
+    <section class="bg-paper/75 rounded-[28px] p-6 shadow-soft reveal">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-serif text-2xl font-semibold text-espresso">Wish Box</h2>
+        <span class="text-[11px] text-taupe">harapan di umur 19</span>
+      </div>
+
+      <form id="wishForm" class="flex flex-col gap-3">
+        <textarea
+          id="wishInput"
+          rows="2"
+          placeholder="tulis doa atau harapan kamu di umur ke-19 di sinii..."
+          class="w-full rounded-2xl bg-ivory/90 border border-taupe/20 px-4 py-3 text-[13px] text-espresso placeholder:text-taupe/70 focus:outline-none focus:ring-2 focus:ring-blush/40 resize-none"
+        ></textarea>
+        <button
+          type="submit"
+          class="self-end px-5 py-2 rounded-full bg-espresso text-ivory text-xs font-medium shadow-sm hover:bg-espresso/90 transition active:scale-95"
+        >
+          Simpan Catatan 🤍
+        </button>
+      </form>
+
+      <div id="wishList" class="mt-4 space-y-2.5"></div>
+    </section>
+
+    <!-- Footer Halus -->
+    <footer class="text-center mt-10 text-[11px] text-taupe tracking-widest">
+      made with love • 2022 — ∞
+    </footer>
+  </div>
+
+  <!-- Toast Notifikasi Halus -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="px-4 py-2 rounded-full bg-espresso text-ivory text-xs font-medium shadow-lg whitespace-nowrap">
+      <span id="toastMsg">Tersimpan 🤍</span>
+    </div>
+  </div>
+
+  <script>
+    // ====================================================
+    // 1. Fade-in lembut saat halaman di-scroll
+    // ====================================================
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // ====================================================
+    // 2. Musik Box / Piano Lembut (Web Audio API)
+    // ====================================================
+    let audioCtx = null;
+    let isPlaying = false;
+    let noteTimer = null;
+    let noteIndex = 0;
+
+    // Nada music box lembut (Happy Birthday, C major)
+    const melody = [
+      261.63, 261.63, 293.66, 261.63, 349.23, 329.63,
+      261.63, 261.63, 293.66, 261.63, 392.00, 349.23,
+      261.63, 261.63, 523.25, 440.00, 349.23, 329.63, 293.66,
+      466.16, 466.16, 440.00, 349.23, 392.00, 349.23,
+    ];
+
+    function playSoftTone(freq) {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.07, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.5);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.55);
+    }
+
+    const musicBtn = document.getElementById('musicBtn');
+    const musicDot = document.getElementById('musicDot');
+    const musicText = document.getElementById('musicText');
+
+    musicBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        musicText.textContent = 'Playing';
+        musicDot.classList.remove('bg-taupe/50');
+        musicDot.classList.add('bg-blush', 'playing-dot');
+
+        playSoftTone(melody[noteIndex]);
+        noteTimer = setInterval(() => {
+          noteIndex = (noteIndex + 1) % melody.length;
+          playSoftTone(melody[noteIndex]);
+        }, 720);
+      } else {
+        musicText.textContent = 'Play Music';
+        musicDot.classList.remove('bg-blush', 'playing-dot');
+        musicDot.classList.add('bg-taupe/50');
+        clearInterval(noteTimer);
+      }
+    });
+
+    // ====================================================
+    // 3. Unggah Foto Polaroid (FileReader API)
+    // ====================================================
+    function uploadPhoto(event, imgId, placeholderId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById(imgId);
+        const placeholder = document.getElementById(placeholderId);
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        showToast('foto berhasil dipasang 🤍');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ====================================================
+    // 4. Kirim Cinta & Animasi Hati Melayang
+    // ====================================================
+    const LOVE_KEY = 'hbd19_love_clicks';
+    let loveCount = parseInt(localStorage.getItem(LOVE_KEY) || '0', 10);
+    const loveCounter = document.getElementById('loveCounter');
+    loveCounter.textContent = loveCount;
+
+    const heartEmojis = ['🤍', '💕', '💖', '✨', '♡'];
+
+    function spawnHeart() {
+      const el = document.createElement('div');
+      el.className = 'floating-heart';
+      el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      el.style.left = `${14 + Math.random() * 72}vw`;
+      el.style.fontSize = `${18 + Math.random() * 14}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2900);
+    }
+
+    document.getElementById('loveBtn').addEventListener('click', () => {
+      loveCount++;
+      loveCounter.textContent = loveCount;
+      localStorage.setItem(LOVE_KEY, loveCount);
+      for (let i = 0; i < 4; i++) {
+        setTimeout(spawnHeart, i * 110);
+      }
+    });
+
+    // ====================================================
+    // 5. Wish Box (localStorage)
+    // ====================================================
+    const WISH_KEY = 'hbd19_wish_notes';
+    const wishForm = document.getElementById('wishForm');
+    const wishInput = document.getElementById('wishInput');
+    const wishList = document.getElementById('wishList');
+
+    let wishes = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderWishes() {
+      wishList.innerHTML = '';
+      if (wishes.length === 0) {
+        wishList.innerHTML =
+          '<p class="text-xs text-taupe text-center py-2 italic">belum ada catatan. tulis satu harapanmu di atas yaa ♡</p>';
+        return;
+      }
+
+      wishes.slice().reverse().forEach((item, revIdx) => {
+        const realIdx = wishes.length - 1 - revIdx;
+        const card = document.createElement('div');
+        card.className =
+          'note-enter bg-ivory/90 rounded-2xl p-3.5 border border-taupe/15 flex items-start justify-between gap-2';
+        card.innerHTML = `
+          <div class="min-w-0">
+            <p class="text-[13px] text-espresso leading-relaxed break-words">${escapeHtml(item.text)}</p>
+            <span class="text-[10px] text-taupe mt-1 block">${item.date}</span>
+          </div>
+          <button
+            type="button"
+            onclick="removeWish(${realIdx})"
+            class="text-taupe/70 hover:text-blush text-xs px-1 transition"
+            aria-label="Hapus catatan"
+          >
+            ✕
+          </button>
+        `;
+        wishList.appendChild(card);
+      });
+    }
+
+    function removeWish(idx) {
+      wishes.splice(idx, 1);
+      localStorage.setItem(WISH_KEY, JSON.stringify(wishes));
+      renderWishes();
+    }
+
+    wishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = wishInput.value.trim();
+      if (!text) {
+        showToast('tulis harapannya dulu yaa 🤍');
+        return;
+      }
+      const dateStr = new Date().toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      });
+      wishes.push({ text, date: dateStr });
+      localStorage.setItem(WISH_KEY, JSON.stringify(wishes));
+      wishInput.value = '';
+      renderWishes();
+      showToast('aamiin, semoga terkabul ya ✨');
+    });
+
+    renderWishes();
+
+    // ====================================================
+    // 6. Toast Notifikasi
+    // ====================================================
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
